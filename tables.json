@@ -1,0 +1,16 @@
+[
+  "v_problem_stats",
+  "v_user_stats",
+  "v_leaderboard",
+  "v_topic_stats",
+  "problems",
+  "users",
+  "user_submissions",
+  "test_cases",
+  "user_solved_problem",
+  "v_daily_activity",
+  "platform_stats",
+  "battle",
+  "battle_submission",
+  "battle_user"
+]

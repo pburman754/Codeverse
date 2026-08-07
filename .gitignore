@@ -1,0 +1,50 @@
+# Environment & Secrets
+.env
+*.env
+!.env.example
+
+# Node
+node_modules/
+dist/
+build/
+npm-debug.log*
+
+# Temp files
+*.log
+logs/
+server/temp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Java/Maven (legacy)
+target/
+*.class
+*.jar
+*.war
+.mvn/wrapper/maven-wrapper.properties
+
+# Misc build outputs
+*.txt
+*.json
+!package.json
+!package-lock.json
+!render.yaml
+!vercel.json
+!docker-compose.yml
+!tsconfig.json
+!postcss.config.js
+!eslint.config.js
+!vite.config.js
+!cols.json
+!tables.json
+!schema.json
+
+# Agents
+.agents/

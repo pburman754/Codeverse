@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Backend (Node.js Express)
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: codeverse-backend
+    env_file:
+      - ./Backend/.env
+    environment:
+      - CODEVERSE_EXECUTOR_URL=http://executor:3000/execute
+    networks:
+      - codeverse-network
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+  # Executor Proxy (Node.js)
+  executor:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: codeverse-executor
+    environment:
+      USE_JUDGE0: "true"
+      JUDGE0_API_KEY: ${JUDGE0_API_KEY}
+      JUDGE0_API_HOST: judge0-ce.p.rapidapi.com
+    ports:
+      - "3000:3000"
+    volumes:
+      - executor_temp:/app/temp
+    networks:
+      - codeverse-network
+    restart: unless-stopped
+
+  # Frontend (React + Vite)
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: codeverse-frontend
+    volumes:
+      - ./Frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+      - executor
+    networks:
+      - codeverse-network
+    restart: unless-stopped
+
+networks:
+  codeverse-network:
+    driver: bridge
+
+volumes:
+  executor_temp:
